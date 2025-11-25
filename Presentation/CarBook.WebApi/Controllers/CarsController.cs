@@ -17,6 +17,7 @@ namespace CarBook.WebApi.Controllers
         private readonly GetCarQueryHandler _getCarQueryHandler;
         private readonly GetCarByIdQueryHandler _getCarByIdQueryHandler;
         private readonly GetCarWithBrandQueryHandler _getCarWithBrandQueryHandler;
+        private readonly GetLast5CarsWithBrandQueryHandler _getLast5CarsWithBrandQueryHandler;
 
         public CarsController(
             CreateCarCommandHandler createCarCommandHandler,
@@ -24,7 +25,8 @@ namespace CarBook.WebApi.Controllers
             RemoveCarCommandHandler removeCarCommandHandler,
             GetCarQueryHandler getCarQueryHandler,
             GetCarByIdQueryHandler getCarByIdQueryHandler,
-            GetCarWithBrandQueryHandler getCarWithBrandQueryHandler)
+            GetCarWithBrandQueryHandler getCarWithBrandQueryHandler,
+            GetLast5CarsWithBrandQueryHandler getLast5CarsWithBrandQueryHandler)
         {
             _createCarCommandHandler = createCarCommandHandler;
             _updateCarCommandHandler = updateCarCommandHandler;
@@ -32,6 +34,7 @@ namespace CarBook.WebApi.Controllers
             _getCarQueryHandler = getCarQueryHandler;
             _getCarByIdQueryHandler = getCarByIdQueryHandler;
             _getCarWithBrandQueryHandler = getCarWithBrandQueryHandler;
+            _getLast5CarsWithBrandQueryHandler = getLast5CarsWithBrandQueryHandler;
         }
 
         [HttpGet]
@@ -73,6 +76,13 @@ namespace CarBook.WebApi.Controllers
         public async Task<IActionResult> GetCarWithBrand()
         {
             var value = _getCarWithBrandQueryHandler.Handle();
+            return Ok(value);
+        }
+
+        [HttpGet("GetLast5CarsWithBrandQueryResult")]
+        public async Task<IActionResult> GetLast5CarsWithBrandQueryResult()
+        {
+            var value = _getLast5CarsWithBrandQueryHandler.Handle();
             return Ok(value);
         }
     }

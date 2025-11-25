@@ -21,5 +21,10 @@ namespace CarBook.Persistence.Repositories.CarRepositories
         {
             return _context.Cars.Include(x => x.Brand).ToList();
         }
+
+        public List<Car> GetLast5CarsWithBrands()
+        {
+            return _context.Cars.Include(x => x.Brand).OrderByDescending(c => c.CarId).Take(5).ToList();
+        }
     }
 }
